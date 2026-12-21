@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WORLD CONQUEST — Глобальная стратегия</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<header class="topbar"><div class="brand"><span class="brand-mark">WC</span><div><b>WORLD CONQUEST</b><small>ГЛОБАЛЬНАЯ СТРАТЕГИЯ · 2026</small></div></div><div class="top-actions"><span class="online"><i></i> ОДИНОЧНАЯ ИГРА</span><button class="btn ghost" id="helpBtn">Правила</button></div></header>
+<section class="statusbar"><div><small>ДАТА</small><b id="date">1 января 2026</b></div><div><small>ГОСУДАРСТВО</small><b id="nation">Германия</b></div><div><small>КАЗНА</small><b id="money">₽ 12 000</b></div><div><small>ЭКОНОМИКА</small><b id="income">+₽ 1 200 / ход</b></div><div><small>СТАБИЛЬНОСТЬ</small><b id="stability">82%</b></div><button class="btn primary" id="endTurn">Завершить ход <span>→</span></button></section>
+<main class="layout">
+<aside class="panel left"><div class="panel-title"><span>МИРОВАЯ ОБСТАНОВКА</span><span class="live-dot"></span></div><div class="country-card"><div class="flag">🇩🇪</div><div><b>Германия</b><small>Игрок · Берлин</small></div><span class="tag">ВАША</span></div><div class="section-label">ГОСУДАРСТВО</div><div class="statline"><span>Население</span><b>84,5 млн</b></div><div class="statline"><span>Промышленность</span><b id="industry">24 фабрики</b></div><div class="statline"><span>Людские ресурсы</span><b id="manpower">125 000</b></div><div class="statline"><span>Топливо</span><b id="fuel">650</b></div><div class="section-label">ДЕЙСТВИЯ</div><button class="action" id="buildBtn"><span>🏭</span><div><b>Построить завод</b><small>Стоимость: ₽ 4 000</small></div><em>+</em></button><button class="action" id="recruitBtn"><span>🪖</span><div><b>Набрать дивизию</b><small>Стоимость: ₽ 2 500 · 10 000 людских ресурсов</small></div><em>+</em></button><button class="action" id="researchBtn"><span>🔬</span><div><b>Исследования</b><small>Развивать технологии</small></div><em>→</em></button><button class="action" id="diplomacyBtn"><span>🤝</span><div><b>Дипломатия</b><small>Отношения с государствами</small></div><em>→</em></button></aside>
+<section class="map-panel"><div class="map-head"><div><b>КАРТА МИРА</b><small>Выберите государство для просмотра</small></div><div class="map-tools"><button class="tool active" title="Политическая карта">🌐</button><button class="tool" title="Ресурсы">⛏</button><button class="tool" title="Армия">⚔</button></div></div><div class="map-wrap"><svg id="worldMap" viewBox="0 0 900 520" role="img" aria-label="Схематическая карта мира">
+<defs><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M 36 0 L 0 0 0 36" fill="none" stroke="#203246" stroke-width=".6"/></pattern></defs><rect width="900" height="520" fill="#0b1724"/><rect width="900" height="520" fill="url(#grid)"/>
+<g class="continents" stroke="#09131e" stroke-width="3">
+<path class="land" d="M80 105 L130 65 205 70 245 95 270 145 240 175 220 225 180 250 155 220 120 205 95 165Z" fill="#526d78"/>
+<path class="land" d="M220 250 L270 270 285 325 265 390 240 455 220 420 205 350 190 300Z" fill="#526d78"/>
+<path class="land" d="M390 105 L435 75 500 85 535 115 520 145 485 155 460 180 425 165 400 145Z" fill="#526d78"/>
+<path class="land" d="M430 180 L485 165 535 190 550 250 520 325 485 365 455 315 435 255Z" fill="#526d78"/>
+<path class="land" d="M505 95 L590 65 700 75 780 115 825 165 790 210 730 205 690 230 630 205 580 180 535 145Z" fill="#526d78"/>
+<path class="land" d="M700 290 L755 275 810 300 825 350 785 385 735 365 705 335Z" fill="#526d78"/>
+<path class="land" d="M820 410 L850 400 865 425 845 445 820 435Z" fill="#526d78"/>
+</g>
+<g id="countries">
+<path class="country selected" data-country="Германия" d="M457 142 L481 137 491 151 485 172 465 178 451 163Z"/>
+<path class="country" data-country="Франция" d="M431 154 L452 151 458 171 446 188 426 180 420 165Z"/>
+<path class="country" data-country="Польша" d="M486 139 L514 138 521 158 504 174 486 169Z"/>
+<path class="country" data-country="Великобритания" d="M408 123 L421 116 428 134 420 151 408 143Z"/>
+<path class="country" data-country="Испания" d="M409 190 L440 188 445 208 422 216 405 204Z"/>
+<path class="country" data-country="Италия" d="M461 183 L474 187 479 212 469 224 460 202Z"/>
+<path class="country" data-country="Россия" d="M520 93 L595 75 700 82 770 119 752 159 675 155 620 175 554 150 520 133Z"/>
+<path class="country" data-country="США" d="M105 132 L175 105 232 130 225 175 178 195 125 178Z"/>
+<path class="country" data-country="Китай" d="M630 190 L700 178 740 205 725 245 670 250 635 225Z"/>
+<path class="country" data-country="Япония" d="M775 192 L787 185 794 210 783 225 775 210Z"/>
+<path class="country" data-country="Бразилия" d="M245 300 L280 290 300 330 282 395 260 420 242 375Z"/>
+<path class="country" data-country="Индия" d="M590 225 L620 220 635 250 615 282 594 265Z"/>
+</g>
+<g class="map-labels"><text x="466" y="160">ГЕРМАНИЯ</text><text x="166" y="153">США</text><text x="635" y="125">РОССИЯ</text><text x="684" y="220">КИТАЙ</text><text x="267" y="355">БРАЗИЛИЯ</text><text x="610" y="255">ИНДИЯ</text></g>
+<g class="capital"><circle cx="470" cy="158" r="4"/><circle cx="164" cy="153" r="4"/><circle cx="650" cy="130" r="4"/></g>
+</svg><div class="map-legend"><span><i class="you"></i> Ваше государство</span><span><i class="neutral"></i> Независимые страны</span><span><i class="enemy"></i> Потенциальные противники</span></div><div class="map-note">СХЕМАТИЧЕСКАЯ КАРТА · ДЛЯ ПЕРВОГО ПРОТОТИПА</div></div><div class="selected-country" id="countryInfo"><div><small>ВЫБРАНО ГОСУДАРСТВО</small><b id="selectedName">Германия</b></div><div><small>ОТНОШЕНИЯ</small><b id="selectedRelation">Ваше государство</b></div><div><small>АРМИЯ</small><b id="selectedArmy">12 дивизий</b></div><button class="btn ghost" id="countryAction">Управление</button></div></section>
+<aside class="panel right"><div class="panel-title">СВОДКА</div><div class="mini-card"><small>ВОЕННАЯ МОЩЬ</small><div class="big-number" id="power">68</div><div class="meter"><i style="width:68%"></i></div></div><div class="mini-card"><small>ТЕХНОЛОГИИ</small><b class="mini-value" id="techCount">3 / 12</b><div class="muted">Исследовано</div></div><div class="section-label">ВАША АРМИЯ</div><div class="army-row"><span>🪖</span><div><b id="divisionCount">12 дивизий</b><small>Сухопутные войска</small></div></div><div class="army-row"><span>✈️</span><div><b>240 самолётов</b><small>Военно-воздушные силы</small></div></div><div class="army-row"><span>⚓</span><div><b>18 кораблей</b><small>Военно-морской флот</small></div></div><div class="section-label">ЖУРНАЛ СОБЫТИЙ</div><div class="log" id="log"><p><time>01.01.2026</time> Вы возглавили Германию.</p><p><time>01.01.2026</time> Началась новая эпоха.</p></div></aside>
+</main><footer><span>WORLD CONQUEST <b>0.1.0 ALPHA</b></span><span>ПРОТОТИП · СОХРАНЕНИЕ В БРАУЗЕРЕ</span></footer>
+</div>
+<div class="modal hidden" id="modal"><div class="modal-box"><button class="close" id="closeModal">×</button><div id="modalContent"></div></div></div>
+<script src="game.js"></script>
+</body></html>
